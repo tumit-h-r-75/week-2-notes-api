@@ -3,6 +3,7 @@ import {
   CanActivate,
   ExecutionContext,
   Injectable,
+  Logger,
   UnauthorizedException,
   UseGuards,
 } from '@nestjs/common';
@@ -18,13 +19,16 @@ const digest = (value: string) => createHash('sha256').update(value).digest();
 @Injectable()
 export class ApiKeyGuard implements CanActivate {
   private readonly expected: Buffer;
+  private readonly logger = new Logger('Lifecycle');
 
   constructor(config: ConfigService<Env, true>) {
     this.expected = digest(config.get('API_KEY', { infer: true }));
   }
 
   canActivate(context: ExecutionContext): boolean {
-    const header = context.switchToHttp().getRequest<Request>().header('x-api-key');
+    const req = context.switchToHttp().getRequest<Request>();
+    this.logger.debug({ step: '2 guard', requestId: req.requestId });
+    const header = req.header('x-api-key');
     // compare hashes with timingSafeEqual: same length, and the time taken
     // doesn't reveal how many characters were right
     if (header === undefined || !timingSafeEqual(digest(header), this.expected)) {

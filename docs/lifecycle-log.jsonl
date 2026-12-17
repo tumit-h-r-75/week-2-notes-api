@@ -1,0 +1,24 @@
+{"level":"debug","pid":4972,"timestamp":1797502229225,"message":{"step":"1 middleware","requestId":"demo-create-1"},"context":"HTTP"}
+{"level":"debug","pid":4972,"timestamp":1797502229227,"message":{"step":"2 guard","requestId":"demo-create-1"},"context":"Lifecycle"}
+{"level":"debug","pid":4972,"timestamp":1797502229233,"message":{"step":"3 interceptor (before)","requestId":"demo-create-1"},"context":"Lifecycle"}
+{"level":"debug","pid":4972,"timestamp":1797502229237,"message":{"step":"4 pipe (body)"},"context":"Lifecycle"}
+{"level":"debug","pid":4972,"timestamp":1797502229251,"message":{"step":"5 handler","title":"Lifecycle demo"},"context":"Lifecycle"}
+{"level":"debug","pid":4972,"timestamp":1797502229255,"message":{"step":"6 interceptor (after)","requestId":"demo-create-1","handlerMs":22.6},"context":"Lifecycle"}
+{"level":"log","pid":4972,"timestamp":1797502229269,"message":{"msg":"request finished","requestId":"demo-create-1","method":"POST","path":"/notes","statusCode":201,"durationMs":42.97},"context":"HTTP"}
+{"level":"debug","pid":4972,"timestamp":1797502229393,"message":{"step":"1 middleware","requestId":"demo-bad-2"},"context":"HTTP"}
+{"level":"debug","pid":4972,"timestamp":1797502229394,"message":{"step":"2 guard","requestId":"demo-bad-2"},"context":"Lifecycle"}
+{"level":"debug","pid":4972,"timestamp":1797502229394,"message":{"step":"3 interceptor (before)","requestId":"demo-bad-2"},"context":"Lifecycle"}
+{"level":"debug","pid":4972,"timestamp":1797502229395,"message":{"step":"4 pipe (body)"},"context":"Lifecycle"}
+{"level":"debug","pid":4972,"timestamp":1797502229400,"message":{"step":"7 filter","requestId":"demo-bad-2","statusCode":400},"context":"HttpErrorFilter"}
+{"level":"warn","pid":4972,"timestamp":1797502229402,"message":{"msg":"request finished","requestId":"demo-bad-2","method":"POST","path":"/notes","statusCode":400,"durationMs":8.43},"context":"HTTP"}
+{"level":"debug","pid":4972,"timestamp":1797502229496,"message":{"step":"1 middleware","requestId":"demo-nokey-3"},"context":"HTTP"}
+{"level":"debug","pid":4972,"timestamp":1797502229496,"message":{"step":"2 guard","requestId":"demo-nokey-3"},"context":"Lifecycle"}
+{"level":"debug","pid":4972,"timestamp":1797502229497,"message":{"step":"7 filter","requestId":"demo-nokey-3","statusCode":401},"context":"HttpErrorFilter"}
+{"level":"warn","pid":4972,"timestamp":1797502229498,"message":{"msg":"request finished","requestId":"demo-nokey-3","method":"POST","path":"/notes","statusCode":401,"durationMs":2.04},"context":"HTTP"}
+{"level":"debug","pid":27252,"timestamp":1797502268406,"message":{"step":"1 middleware","requestId":"demo-patch-4"},"context":"HTTP"}
+{"level":"debug","pid":27252,"timestamp":1797502268406,"message":{"step":"2 guard","requestId":"demo-patch-4"},"context":"Lifecycle"}
+{"level":"debug","pid":27252,"timestamp":1797502268407,"message":{"step":"3 interceptor (before)","requestId":"demo-patch-4"},"context":"Lifecycle"}
+{"level":"debug","pid":27252,"timestamp":1797502268407,"message":{"step":"4 pipe (body)"},"context":"Lifecycle"}
+{"level":"debug","pid":27252,"timestamp":1797502268407,"message":{"step":"4 pipe (param id)"},"context":"Lifecycle"}
+{"level":"debug","pid":27252,"timestamp":1797502268410,"message":{"step":"6 interceptor (after)","requestId":"demo-patch-4","handlerMs":3.4},"context":"Lifecycle"}
+{"level":"log","pid":27252,"timestamp":1797502268412,"message":{"msg":"request finished","requestId":"demo-patch-4","method":"PATCH","path":"/notes/9dcc5374-fabf-4a73-92ef-7c92b80f49ed","statusCode":200,"durationMs":5.95},"context":"HTTP"}

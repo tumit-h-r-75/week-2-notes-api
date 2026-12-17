@@ -6,6 +6,8 @@ describe('validateEnv', () => {
       NODE_ENV: 'development',
       PORT: 3333,
       API_KEY: 'a'.repeat(16),
+      LOG_LEVEL: 'log',
+      LOG_FORMAT: 'json',
     });
   });
 
