@@ -1,0 +1,22 @@
+express-basics on http://localhost:3201 (NODE_ENV=development)
+2026-12-17T09:49:56.650Z GET / 200 12.0ms
+2026-12-17T09:49:56.735Z GET /products?maxPrice=50 200 1.5ms
+2026-12-17T09:49:56.814Z GET /products/2 200 1.7ms
+2026-12-17T09:49:56.893Z GET /products/abc 400 1.3ms
+2026-12-17T09:49:56.969Z GET /products/99 404 1.1ms
+2026-12-17T09:49:57.077Z POST /products 201 29.7ms
+2026-12-17T09:49:57.157Z POST /products 400 1.3ms
+2026-12-17T09:49:57.235Z POST /products 400 2.2ms
+Error: something broke
+    at ./server.js:64:9
+    at Layer.handleRequest (.\node_modules\router\lib\layer.js:169:33)
+    at next (.\node_modules\router\lib\route.js:163:13)
+    at Route.dispatch (.\node_modules\router\lib\route.js:123:3)
+    at handle (.\node_modules\router\index.js:449:11)
+    at Layer.handleRequest (.\node_modules\router\lib\layer.js:169:33)
+    at .\node_modules\router\index.js:309:15
+    at processParams (.\node_modules\router\index.js:619:12)
+    at next (.\node_modules\router\index.js:305:5)
+    at read (.\node_modules\body-parser\lib\read.js:59:5)
+2026-12-17T09:49:57.323Z GET /boom 500 2.4ms
+2026-12-17T09:49:57.404Z DELETE /products/1 404 1.5ms

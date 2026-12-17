@@ -1,0 +1,40 @@
+
+$ curl http://localhost:3201/
+{"name":"express-basics","routes":["GET /products","GET /products/:id","POST /products"]}
+-> HTTP 200
+
+$ curl http://localhost:3201/products?maxPrice=50
+[{"id":2,"name":"Pen","price":20}]
+-> HTTP 200
+
+$ curl http://localhost:3201/products/2
+{"id":2,"name":"Pen","price":20}
+-> HTTP 200
+
+$ curl http://localhost:3201/products/abc
+{"error":"id must be a whole number"}
+-> HTTP 400
+
+$ curl http://localhost:3201/products/99
+{"error":"product 99 not found"}
+-> HTTP 404
+
+$ curl -X POST http://localhost:3201/products -H content-type: application/json -d {"name":"Marker","price":45}
+{"id":3,"name":"Marker","price":45}
+-> HTTP 201
+
+$ curl -X POST http://localhost:3201/products -H content-type: application/json -d {"name":"","price":-5}
+{"error":"invalid product","problems":["name is required","price must be a positive number"]}
+-> HTTP 400
+
+$ curl -X POST http://localhost:3201/products -H content-type: application/json -d {"name": "broken json"
+{"error":"Expected ',' or '}' after property value in JSON at position 22 (line 1 column 23)"}
+-> HTTP 400
+
+$ curl http://localhost:3201/boom
+{"error":"internal server error"}
+-> HTTP 500
+
+$ curl -X DELETE http://localhost:3201/products/1
+{"error":"no route for DELETE /products/1"}
+-> HTTP 404

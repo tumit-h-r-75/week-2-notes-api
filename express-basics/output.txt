@@ -1,0 +1,20 @@
+$ node blocking.js
+/fast alone:                  6 ms
+/fast while /wait is running: 3 ms
+/fast while /busy is running: 1898 ms
+
+$ node streams.js
+test file: 109 MB
+readFile          lines: 1500000  rss:  227 MB  heap:  170 MB  buffers:    0 MB
+createReadStream  lines: 1500000  rss:   61 MB  heap:    5 MB  buffers:    4 MB
+
+$ NODE_ENV=production GREETING=hello node process-env.js one two
+node version: v24.15.0 on win32
+arguments   : [ 'one', 'two' ]
+working dir : week-2-notes-api/express-basics
+pid         : number
+NODE_ENV    : production
+GREETING    : hello
+PORT type   : string "3000"
+'false' is  : true <- truthy! compare with === 'true' instead
+exiting with code 0
