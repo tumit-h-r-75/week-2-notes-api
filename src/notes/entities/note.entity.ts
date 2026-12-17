@@ -12,8 +12,10 @@ export class Note {
   }
 }
 
-export interface NotePage {
+/** A class rather than an interface so the Swagger plugin can describe it. */
+export class NotePage {
   items: Note[];
+  /** how many notes match the filters, across all pages */
   total: number;
   limit: number;
   offset: number;
