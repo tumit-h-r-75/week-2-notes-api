@@ -1,0 +1,163 @@
+
+========== 1. conflict: two branches change the same line ==========
+$ git merge dhaka-fee
+Auto-merging fees.js
+CONFLICT (content): Merge conflict in fees.js
+Automatic merge failed; fix conflicts and then commit the result.
+$ cat fees.js
+<<<<<<< HEAD
+const DELIVERY_FEE = 80;
+=======
+const DELIVERY_FEE = 50; // inside Dhaka
+>>>>>>> dhaka-fee
+$ node -e require('./fees.js'); console.log('fees.js parses')
+fees.js parses
+$ git commit -qm Merge dhaka-fee, keep the new fee
+$ git log --oneline --graph --all
+*   424ff48 Merge dhaka-fee, keep the new fee
+|\  
+| * 77e52e4 Lower fee inside Dhaka
+* | c186603 Raise delivery fee
+|/  
+* b4f593f Add delivery fee
+
+========== 2. merge vs rebase ==========
+after merge (keeps both lines of history + a merge commit):
+$ git log --oneline --graph -5
+*   84756a0 Merge branch 'feature-merge'
+|\  
+| * 78b5c6b Add tax rate
+* | 7d6aabf Add readme
+|/  
+*   424ff48 Merge dhaka-fee, keep the new fee
+|\  
+| * 77e52e4 Lower fee inside Dhaka
+$ git rebase main
+Rebasing (1/1)Successfully rebased and updated refs/heads/feature-rebase.
+after rebase + fast-forward (straight line, the tax commit got a new hash):
+$ git log --oneline --graph -5
+* 4812701 Add tax rate
+* 7d6aabf Add readme
+*   424ff48 Merge dhaka-fee, keep the new fee
+|\  
+| * 77e52e4 Lower fee inside Dhaka
+* | c186603 Raise delivery fee
+|/  
+
+========== 3. ten commits, bug hidden in #6, find it with bisect ==========
+$ git log --oneline -10
+876a549 commit 10: small change
+314ad2b commit 9: small change
+b204959 commit 8: small change
+098a6b5 commit 7: small change
+c8c04a0 commit 6: simplify reducer
+a7bd610 commit 5: small change
+52198e0 commit 4: small change
+12c9659 commit 3: small change
+61a88cf commit 2: small change
+843f9f3 commit 1: cart total
+$ node check.js
+expected 250, got 150
+$ git bisect start HEAD 843f9f3161eb2c7269dc05d41ff00189279d56d2
+Bisecting: 4 revisions left to test after this (roughly 2 steps)
+[a7bd61026566d822c473f74709067737f36943db] commit 5: small change
+$ git bisect run node check.js
+running 'node' 'check.js'
+Bisecting: 2 revisions left to test after this (roughly 1 step)
+[098a6b58b326ce26cd6212bca33dfb736b119850] commit 7: small change
+running 'node' 'check.js'
+expected 250, got 150
+Bisecting: 0 revisions left to test after this (roughly 0 steps)
+[c8c04a0ce53ea10e14e418f70137abcfce380c61] commit 6: simplify reducer
+running 'node' 'check.js'
+expected 250, got 150
+c8c04a0ce53ea10e14e418f70137abcfce380c61 is the first bad commit
+commit c8c04a0ce53ea10e14e418f70137abcfce380c61
+Author: Tumit Hasan <tumithasan1@gmail.com>
+Date:   Thu Dec 17 15:48:21 2026 +0600
+
+    commit 6: simplify reducer
+
+ price.js | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+bisect found first bad commit
+$ git bisect reset
+Previous HEAD position was c8c04a0 commit 6: simplify reducer
+Switched to branch 'main'
+
+========== 4. reset --hard by mistake, recover with reflog ==========
+$ git log --oneline -3
+876a549 commit 10: small change
+314ad2b commit 9: small change
+b204959 commit 8: small change
+$ git reset --hard HEAD~3
+HEAD is now at 098a6b5 commit 7: small change
+$ git log --oneline -3
+098a6b5 commit 7: small change
+c8c04a0 commit 6: simplify reducer
+a7bd610 commit 5: small change
+three commits are gone from the log, but reflog still knows them:
+$ git reflog -5
+098a6b5 HEAD@{0}: reset: moving to HEAD~3
+876a549 HEAD@{1}: checkout: moving from c8c04a0ce53ea10e14e418f70137abcfce380c61 to main
+c8c04a0 HEAD@{2}: checkout: moving from 098a6b58b326ce26cd6212bca33dfb736b119850 to c8c04a0ce53ea10e14e418f70137abcfce380c61
+098a6b5 HEAD@{3}: checkout: moving from a7bd61026566d822c473f74709067737f36943db to 098a6b58b326ce26cd6212bca33dfb736b119850
+a7bd610 HEAD@{4}: checkout: moving from main to a7bd61026566d822c473f74709067737f36943db
+$ git reset --hard HEAD@{1}
+HEAD is now at 876a549 commit 10: small change
+$ git log --oneline -3
+876a549 commit 10: small change
+314ad2b commit 9: small change
+b204959 commit 8: small change
+
+========== 5a. stash: park unfinished work ==========
+$ git status --short
+ M price.js
+$ git stash push -m discount wip
+Saved working directory and index state On main: discount wip
+$ git status --short
+$ git stash list
+stash@{0}: On main: discount wip
+$ git stash pop
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   price.js
+
+no changes added to commit (use "git add" and/or "git commit -a")
+Dropped refs/stash@{0} (dd63ef16e0a2482fc405df2d17a58eb68c89a77c)
+$ git status --short
+ M price.js
+
+========== 5b. revert: undo commit 6 with a new commit (safe on shared history) ==========
+$ git revert --no-edit c8c04a0
+Auto-merging price.js
+[main 04358dc] Revert "commit 6: simplify reducer"
+ Date: Thu Dec 17 15:48:25 2026 +0600
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ node check.js
+check.js passes again
+$ git log --oneline -3
+04358dc Revert "commit 6: simplify reducer"
+876a549 commit 10: small change
+314ad2b commit 9: small change
+
+========== 5c. cherry-pick: take one commit from another branch ==========
+$ git cherry-pick fdfc629
+[main a16b537] Add minimum order rule
+ Date: Thu Dec 17 15:48:25 2026 +0600
+ 1 file changed, 1 insertion(+)
+ create mode 100644 rules.js
+$ git log --oneline -3
+a16b537 Add minimum order rule
+04358dc Revert "commit 6: simplify reducer"
+876a549 commit 10: small change
+$ ls
+README.md
+check.js
+fees.js
+price.js
+rules.js
+tax.js
+experiment.js stayed on the hotfix branch
