@@ -1,4 +1,5 @@
 import { Test, TestingModule } from '@nestjs/testing';
+import { ApiKeyGuard } from '../common/api-key.guard.js';
 import { Product } from './entities/product.entity.js';
 import { ProductsController } from './products.controller.js';
 import { ProductsService } from './products.service.js';
@@ -16,7 +17,12 @@ describe('ProductsController', () => {
     const module: TestingModule = await Test.createTestingModule({
       controllers: [ProductsController],
       providers: [{ provide: ProductsService, useValue: fakeService }],
-    }).compile();
+    })
+      // guards don't run when a handler is called directly, but Nest still has to build
+      // them; this one needs ConfigService, so swap it for a dummy
+      .overrideGuard(ApiKeyGuard)
+      .useValue({ canActivate: () => true })
+      .compile();
 
     controller = module.get(ProductsController);
     vi.clearAllMocks();

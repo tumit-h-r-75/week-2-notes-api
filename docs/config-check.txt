@@ -1,0 +1,8 @@
+$ API_KEY=short PORT=abc node dist/main.js
+[Nest] 19840  - 12/17/2026, 4:06:08 PM     LOG [NestFactory] Starting Nest application...
+[Nest] 19840  - 12/17/2026, 4:06:08 PM   ERROR [ExceptionHandler] Error: Invalid environment variables:
+✖ Invalid input: expected number, received NaN
+  → at PORT
+✖ API_KEY must be at least 16 characters
+  → at API_KEY
+(exit 1)
