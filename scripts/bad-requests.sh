@@ -1,9 +1,15 @@
 #!/usr/bin/env bash
 # Day 4: six bad requests to the products API (I used curl instead of Postman).
-# Start the app first: npm run start:dev
+# Start the app first: npm run start:dev. Reads API_KEY from .env.
 BASE=${BASE:-http://localhost:3200}
-req() { printf '\n### %s\n$ curl %s\n' "$1" "${*:2}"; curl -s -w '\n-> HTTP %{http_code}\n' "${@:2}"; }
-post() { req "$1" -X POST "$BASE/products" -H 'content-type: application/json' -d "$2"; }
+KEY=$(grep '^API_KEY=' .env | cut -d= -f2)
+# print the command with the key hidden, then run it
+req() {
+  local shown="${*:2}"
+  printf '\n### %s\n$ curl %s\n' "$1" "${shown//$KEY/\$API_KEY}"
+  curl -s -w '\n-> HTTP %{http_code}\n' "${@:2}"
+}
+post() { req "$1" -X POST "$BASE/products" -H 'content-type: application/json' -H "x-api-key: $KEY" -d "$2"; }
 
 post "1. missing fields" '{}'
 post "2. blank name (trimmed to empty)" '{"name":"   ","price":10}'

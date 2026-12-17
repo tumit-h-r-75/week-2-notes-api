@@ -1,0 +1,40 @@
+
+### create
+{"id":"1c9ed5f4-12b1-44d8-9b5e-e125777909f6","title":"Week 2 review","body":"lifecycle, DTOs, revert vs reset","tags":["nestjs","git"],"pinned":true,"createdAt":"2026-12-17T10:12:42.451Z","updatedAt":"2026-12-17T10:12:42.451Z"}
+-> HTTP 201
+
+### create another
+{"id":"3bfa71b2-a458-4e96-bba6-05cb42c1bcba","title":"Shopping","body":"rice, tea","tags":["home"],"pinned":false,"createdAt":"2026-12-17T10:12:42.652Z","updatedAt":"2026-12-17T10:12:42.652Z"}
+-> HTTP 201
+
+### list, filtered by tag (case does not matter)
+{"items":[{"id":"1c9ed5f4-12b1-44d8-9b5e-e125777909f6","title":"Week 2 review","body":"lifecycle, DTOs, revert vs reset","tags":["nestjs","git"],"pinned":true,"createdAt":"2026-12-17T10:12:42.451Z","updatedAt":"2026-12-17T10:12:42.451Z"}],"total":1,"limit":20,"offset":0}
+-> HTTP 200
+
+### search text, paginated
+{"items":[{"id":"3bfa71b2-a458-4e96-bba6-05cb42c1bcba","title":"Shopping","body":"rice, tea","tags":["home"],"pinned":false,"createdAt":"2026-12-17T10:12:42.652Z","updatedAt":"2026-12-17T10:12:42.652Z"}],"total":1,"limit":1,"offset":0}
+-> HTTP 200
+
+### update
+{"id":"3bfa71b2-a458-4e96-bba6-05cb42c1bcba","title":"Shopping","body":"rice, tea, eggs","tags":["home"],"pinned":false,"createdAt":"2026-12-17T10:12:42.652Z","updatedAt":"2026-12-17T10:12:43.181Z"}
+-> HTTP 200
+
+### delete
+
+-> HTTP 204
+
+### gone
+{"statusCode":404,"error":"Not Found","message":"Note 3bfa71b2-a458-4e96-bba6-05cb42c1bcba not found","path":"/notes/3bfa71b2-a458-4e96-bba6-05cb42c1bcba","timestamp":"2026-12-17T10:12:43.541Z","requestId":"35410af2-bee2-4e3d-952f-771a7a2127e0"}
+-> HTTP 404
+
+### no API key
+{"statusCode":401,"error":"Unauthorized","message":"Missing or wrong x-api-key header","path":"/notes","timestamp":"2026-12-17T10:12:43.659Z","requestId":"76f3680c-91f5-4a2d-ba2a-88120d7fdc3b"}
+-> HTTP 401
+
+### bad query value
+{"statusCode":400,"error":"Bad Request","message":["pinned must be a boolean value"],"path":"/notes?pinned=yes","timestamp":"2026-12-17T10:12:43.788Z","requestId":"523e8b78-7a4f-46bc-b1d3-b27585d3843b"}
+-> HTTP 400
+
+### health
+{"status":"ok","info":{"memory_heap":{"responseTime":3,"status":"up"},"memory_rss":{"responseTime":2,"status":"up"}},"error":{},"details":{"memory_heap":{"responseTime":3,"status":"up"},"memory_rss":{"responseTime":2,"status":"up"}}}
+-> HTTP 200

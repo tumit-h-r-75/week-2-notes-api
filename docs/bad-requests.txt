@@ -1,47 +1,47 @@
 
 ### 1. missing fields
-$ curl -X POST http://localhost:3200/products -H content-type: application/json -d {}
-{"message":["name must be shorter than or equal to 100 characters","name should not be empty","name must be a string","price must be a positive number","price must be a number conforming to the specified constraints"],"error":"Bad Request","statusCode":400}
+$ curl -X POST http://localhost:3200/products -H content-type: application/json -H x-api-key: $API_KEY -d {}
+{"statusCode":400,"error":"Bad Request","message":["name must be shorter than or equal to 100 characters","name should not be empty","name must be a string","price must be a positive number","price must be a number conforming to the specified constraints"],"path":"/products","timestamp":"2026-12-17T10:13:01.574Z","requestId":"2c21cbb2-625d-49a7-8b58-106a88ae2e68"}
 -> HTTP 400
 
 ### 2. blank name (trimmed to empty)
-$ curl -X POST http://localhost:3200/products -H content-type: application/json -d {"name":"   ","price":10}
-{"message":["name should not be empty"],"error":"Bad Request","statusCode":400}
+$ curl -X POST http://localhost:3200/products -H content-type: application/json -H x-api-key: $API_KEY -d {"name":"   ","price":10}
+{"statusCode":400,"error":"Bad Request","message":["name should not be empty"],"path":"/products","timestamp":"2026-12-17T10:13:01.656Z","requestId":"0a87b384-937e-4151-8ad0-43bce3aa60e4"}
 -> HTTP 400
 
 ### 3. negative price
-$ curl -X POST http://localhost:3200/products -H content-type: application/json -d {"name":"Pen","price":-5}
-{"message":["price must be a positive number"],"error":"Bad Request","statusCode":400}
+$ curl -X POST http://localhost:3200/products -H content-type: application/json -H x-api-key: $API_KEY -d {"name":"Pen","price":-5}
+{"statusCode":400,"error":"Bad Request","message":["price must be a positive number"],"path":"/products","timestamp":"2026-12-17T10:13:01.737Z","requestId":"5d77e639-54bd-4c88-a51e-2e084197c03d"}
 -> HTTP 400
 
 ### 4. price sent as a string
-$ curl -X POST http://localhost:3200/products -H content-type: application/json -d {"name":"Pen","price":"12"}
-{"message":["price must be a positive number","price must be a number conforming to the specified constraints"],"error":"Bad Request","statusCode":400}
+$ curl -X POST http://localhost:3200/products -H content-type: application/json -H x-api-key: $API_KEY -d {"name":"Pen","price":"12"}
+{"statusCode":400,"error":"Bad Request","message":["price must be a positive number","price must be a number conforming to the specified constraints"],"path":"/products","timestamp":"2026-12-17T10:13:01.814Z","requestId":"33ebdd2c-523b-4b64-9469-706e25375778"}
 -> HTTP 400
 
 ### 5. unknown field
-$ curl -X POST http://localhost:3200/products -H content-type: application/json -d {"name":"Pen","price":12,"discount":50}
-{"message":["property discount should not exist"],"error":"Bad Request","statusCode":400}
+$ curl -X POST http://localhost:3200/products -H content-type: application/json -H x-api-key: $API_KEY -d {"name":"Pen","price":12,"discount":50}
+{"statusCode":400,"error":"Bad Request","message":["property discount should not exist"],"path":"/products","timestamp":"2026-12-17T10:13:01.895Z","requestId":"70e3f455-b10c-413c-9059-62cb767e11a2"}
 -> HTTP 400
 
 ### 6. id that is not a number
 $ curl http://localhost:3200/products/abc
-{"message":"Validation failed (numeric string is expected)","error":"Bad Request","statusCode":400}
+{"statusCode":400,"error":"Bad Request","message":"Validation failed (numeric string is expected)","path":"/products/abc","timestamp":"2026-12-17T10:13:01.968Z","requestId":"ed460287-56ed-4bf8-b082-87f29cc2ec3d"}
 -> HTTP 400
 
 --- and the good ones ---
 
 ### valid product (supplierCost is accepted but never returned)
-$ curl -X POST http://localhost:3200/products -H content-type: application/json -d {"name":"  Marker ","price":45,"stock":10,"supplierCost":20}
-{"id":4,"name":"Marker","price":45,"stock":10,"createdAt":"2026-12-17T10:00:32.025Z"}
+$ curl -X POST http://localhost:3200/products -H content-type: application/json -H x-api-key: $API_KEY -d {"name":"  Marker ","price":45,"stock":10,"supplierCost":20}
+{"id":4,"name":"Marker","price":45,"stock":10,"createdAt":"2026-12-17T10:13:02.045Z"}
 -> HTTP 201
 
 ### query string converted to a number
 $ curl http://localhost:3200/products?maxPrice=50
-[{"id":2,"name":"Pen","price":20,"stock":200,"createdAt":"2026-12-17T10:00:30.992Z"},{"id":4,"name":"Marker","price":45,"stock":10,"createdAt":"2026-12-17T10:00:32.025Z"}]
+[{"id":2,"name":"Pen","price":20,"stock":200,"createdAt":"2026-12-17T10:13:01.241Z"},{"id":4,"name":"Marker","price":45,"stock":10,"createdAt":"2026-12-17T10:13:02.045Z"}]
 -> HTTP 200
 
 ### missing product
 $ curl http://localhost:3200/products/999
-{"message":"Product 999 not found","error":"Not Found","statusCode":404}
+{"statusCode":404,"error":"Not Found","message":"Product 999 not found","path":"/products/999","timestamp":"2026-12-17T10:13:02.197Z","requestId":"0c0c1266-28a7-4564-9d1e-d09d8ba96d7a"}
 -> HTTP 404
