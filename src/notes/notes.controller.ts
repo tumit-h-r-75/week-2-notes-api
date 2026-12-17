@@ -4,6 +4,7 @@ import {
   Delete,
   Get,
   HttpCode,
+  Logger,
   Param,
   ParseUUIDPipe,
   Patch,
@@ -21,6 +22,8 @@ import { NotesService } from './notes.service.js';
 @ApiTags('notes')
 @Controller('notes')
 export class NotesController {
+  private readonly logger = new Logger('Lifecycle');
+
   constructor(private readonly notesService: NotesService) {}
 
   @Get()
@@ -36,6 +39,7 @@ export class NotesController {
   @Post()
   @RequireApiKey()
   create(@Body() dto: CreateNoteDto): Note {
+    this.logger.debug({ step: '5 handler', title: dto.title });
     return this.notesService.create(dto);
   }
 

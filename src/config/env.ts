@@ -10,6 +10,10 @@ export const EnvSchema = z.object({
   PORT: z.coerce.number().int().min(1).max(65_535).default(3200),
   /** clients send it in the x-api-key header to create, change or delete */
   API_KEY: z.string({ error: 'API_KEY is required' }).min(16, 'API_KEY must be at least 16 characters'),
+  /** lowest level that is printed: debug < log < warn < error */
+  LOG_LEVEL: z.enum(['debug', 'log', 'warn', 'error']).default('log'),
+  /** json: one JSON object per line (for log tools); pretty: coloured text for reading locally */
+  LOG_FORMAT: z.enum(['json', 'pretty']).default('json'),
 });
 
 export type Env = z.infer<typeof EnvSchema>;
